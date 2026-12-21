@@ -1,0 +1,42 @@
+busctl --user call bmc.kepler.account \
+/bmc/kepler/AccountService/Accounts/2 \
+bmc.kepler.AccountService.ManagerAccount \
+ChangePwd \
+a{ss}ay \
+3 Interface Web UserName Administrator ClientAddr 127.0.0.1 \一开始的3表示有3组键值对，后面按键值键值键值排序，中间用空格分隔
+11 65 100 109 105 110 64 57 48 48 48 48                11表示后面有11个字节，剩余数字是十进制ASCII编码
+
+命令部分	                                          含义
+busctl	                                          D-Bus 命令行调用工具
+--user	                                          连接用户级 D-Bus 总线
+bmc.kepler.account	                              D-Bus 服务名称（Destination），具体内容是对应 BMC Kepler 的账户管理服务
+/bmc/kepler/AccountService/Accounts/2	D-Bus       对象路径（Object Path），逻辑路径，由BMC软件进行管理
+bmc.kepler.AccountService.ManagerAccount	        D-Bus 接口名称（Interface）
+ChangePwd	                                       要调用的方法（Method）
+a{ss}ay	                                         方法参数的数据类型
+后面的内容                                       	实际传入的方法参数
+
+符号	含义
+a	    数组，后面必须跟一个元素类型，因此a{ss}ay才能确认
+{}	  字典中的键值对结构，只能出现在数组类型中
+s	    字符串
+y	    8 位字节
+i	    32 位整数
+
+a{ss}
+字典类型
+
+表示一个 Dictionary（字典）。
+- a：Array，数组
+- {}：表示字典中的键值对
+- 第一个 s：String，键是字符串
+- 第二个 s：String，值也是字符串
+也就是说，这是一个：
+
+字符串 → 字符串 的键值对集合。
+ay
+字节数组
+
+- a：Array，数组
+- y：Byte，单个字节（8 bit）
+所以 ay 就是一个字节数组。
