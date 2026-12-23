@@ -1,0 +1,2 @@
+smartctl -a /dev/nvme0n1 | grep -i "power"
+SMART = Self-Monitoring, Analysis and Reporting Technology；是硬盘内置的一套健康监测机制，可以帮助我们了解硬盘的运行状态和基本信息
