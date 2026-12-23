@@ -1,3 +1,4 @@
+含义即为dmi+decode
 用来读取和解析电脑的 DMI (Desktop Management Interface) 或SMBIOS (System Management BIOS) 表信息
 -t 表示type ;第11中type是OEM 字符串，即厂商自定义字符串
 -s表示输出字符串
