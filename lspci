@@ -1,0 +1,9 @@
+-s search，格式是-s [domain:]bus:device.function 的缩写，用于指定要查询的 PCI 设备。
+-vv:verbose
+
+83:00.0 可以拆成三个部分：
+字段	值	含义
+Bus	83	总线编号
+Device	00	设备编号
+Function	0	功能编号
+指定了地址就是只查看该PCI地址的设备
