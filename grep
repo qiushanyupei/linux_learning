@@ -4,3 +4,4 @@
 -E, --extended-regexp     PATTERNS are extended regular expressions(拓展正则表达式，如|表示或)
 -B:before；-B2：输出所有匹配行和前一行
 -i ignore case忽略大小写
+-A10 ：after10，匹配行及后续9行
